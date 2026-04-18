@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة المدير العام | أساس واعد</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#B8973C;--gl:#D4AF5A;--gp:#F5EDD5;--navy:#1A2744;--nm:#243460;--gs:#F0EDE8;--gm:#C8C4BC;--td:#1A1A1A;--tm:#4A4640;--red:#C0392B;--grn:#1E7E52;--org:#D4820A;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Tajawal',sans-serif;background:var(--navy);color:var(--td);min-height:100vh;direction:rtl;}
+
+/* LOGIN */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--navy),var(--nm));}
+.login-box{background:white;border-radius:20px;padding:40px;width:380px;max-width:94vw;box-shadow:0 20px 60px rgba(0,0,0,0.3);}
+.login-logo{text-align:center;margin-bottom:24px;}
+.login-logo .logo{width:60px;height:60px;background:linear-gradient(135deg,var(--gold),var(--gl));border-radius:14px;display:inline-flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:white;margin-bottom:12px;}
+.login-logo h1{font-size:18px;font-weight:800;color:var(--navy);}
+.login-logo p{font-size:12px;color:var(--tm);}
+.login-box input{width:100%;padding:11px 14px;border:1.5px solid #DDD;border-radius:10px;font-family:'Tajawal',sans-serif;font-size:14px;margin-bottom:12px;outline:none;direction:rtl;}
+.login-box input:focus{border-color:var(--gold);}
+.login-btn{width:100%;padding:12px;background:linear-gradient(135deg,var(--navy),var(--nm));color:white;border:none;border-radius:10px;font-family:'Tajawal',sans-serif;font-size:15px;font-weight:700;cursor:pointer;margin-top:4px;}
+.login-btn:hover{opacity:0.9;}
+.login-err{color:var(--red);font-size:12px;text-align:center;margin-top:8px;display:none;}
+
+/* HEADER */
+.hdr{background:linear-gradient(135deg,var(--navy),var(--nm),#1A2F5A);border-bottom:2px solid var(--gold);position:sticky;top:0;z-index:100;display:none;}
+.htop{padding:12px 28px 10px;display:flex;align-items:center;justify-content:space-between;}
+.brand h1{font-size:15px;font-weight:800;color:white;}
+.brand p{font-size:11px;color:var(--gl);}
+.hmeta{display:flex;align-items:center;gap:10px;}
+.hbtn{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:white;font-family:'Tajawal',sans-serif;font-size:12px;padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:600;}
+.hbtn:hover{background:rgba(255,255,255,0.2);}
+.hbtn.gold{background:rgba(184,151,60,0.3);border-color:var(--gold);color:var(--gl);}
+.notif-btn{position:relative;}
+.notif-badge{position:absolute;top:-4px;right:-4px;background:var(--red);color:white;font-size:9px;font-weight:800;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.user-info{color:rgba(255,255,255,0.7);font-size:12px;}
+
+/* COMPANY TABS */
+.cotabs{display:flex;border-top:1px solid rgba(255,255,255,0.08);}
+.cotab{flex:1;padding:9px 20px;display:flex;align-items:center;gap:10px;cursor:pointer;border-bottom:3px solid transparent;transition:all 0.2s;}
+.cotab+.cotab{border-right:1px solid rgba(255,255,255,0.1);}
+.cotab:hover{background:rgba(255,255,255,0.04);}
+.cotab.active.asas{border-bottom-color:var(--gold);background:rgba(184,151,60,0.08);}
+.cotab.active.tamim{border-bottom-color:#4AB8D4;background:rgba(74,184,212,0.08);}
+.colog{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:white;flex-shrink:0;}
+.colog.asas{background:linear-gradient(135deg,var(--gold),var(--gl));}
+.colog.tamim{background:linear-gradient(135deg,#0A6B8A,#1A8AAA);}
+.coname{font-size:13px;font-weight:800;color:white;}
+.cosub{font-size:10px;color:rgba(255,255,255,0.5);}
+.cotag{margin-right:auto;font-size:9px;padding:2px 8px;border-radius:10px;font-weight:700;}
+.asas .cotag{background:rgba(184,151,60,0.25);color:var(--gl);}
+.tamim .cotag{background:rgba(74,184,212,0.2);color:#4AB8D4;}
+
+/* VIEW TABS */
+.vtabs{display:flex;gap:4px;padding:0 28px;border-top:1px solid rgba(255,255,255,0.06);}
+.vtab{padding:8px 16px;font-family:'Tajawal',sans-serif;font-size:12px;font-weight:700;color:rgba(255,255,255,0.5);background:transparent;border:none;cursor:pointer;border-bottom:3px solid transparent;transition:all 0.2s;}
+.vtab:hover{color:white;}
+.vtab.active{color:var(--gl);border-bottom-color:var(--gold);}
+
+/* MAIN */
+.main{padding:20px 28px;max-width:1500px;margin:0 auto;display:flex;flex-direction:column;gap:18px;display:none;}
+.vpanel{display:none;flex-direction:column;gap:18px;}
+.vpanel.active{display:flex;}
+.slbl{font-size:11px;font-weight:700;letter-spacing:1.2px;padding:4px 12px;border-radius:20px;display:inline-block;margin-bottom:12px;}
+
+/* PROGRESS */
+.wprog{background:rgba(255,255,255,0.06);border-radius:12px;padding:12px 20px;display:flex;align-items:center;gap:16px;}
+.plbl{color:var(--gl);font-size:13px;font-weight:600;white-space:nowrap;}
+.pwrap{flex:1;height:8px;background:rgba(255,255,255,0.12);border-radius:10px;overflow:hidden;}
+.pfill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gl));border-radius:10px;transition:width 0.5s;}
+.ppct{color:var(--gl);font-size:14px;font-weight:800;min-width:38px;text-align:center;}
+
+/* URGENT */
+.urgsec{background:white;border-radius:16px;overflow:hidden;border:2px solid var(--red);box-shadow:0 4px 20px rgba(192,57,43,0.15);}
+.urghdr{background:linear-gradient(135deg,var(--red),#922B21);color:white;padding:12px 18px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:800;}
+.urgbody{padding:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+
+/* TASKS */
+.taskitem{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;background:#FDF2F1;border-radius:10px;border-right:3px solid var(--red);transition:all 0.15s;}
+.taskitem:hover{background:#FBEBE9;}
+.taskitem.done{opacity:0.5;background:#F0F7F0;border-right-color:var(--grn);}
+.taskitem.done .tt{text-decoration:line-through;}
+.tcb{width:16px;height:16px;border:2px solid var(--gm);border-radius:4px;flex-shrink:0;margin-top:1px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s;}
+.tcb.chk{background:var(--grn);border-color:var(--grn);color:white;font-size:10px;}
+.tt{font-size:12px;font-weight:500;flex:1;line-height:1.4;}
+.taskmeta{font-size:10px;color:var(--gm);margin-top:2px;}
+.pd{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+.ph{background:var(--red);}.pm{background:var(--org);}.pl{background:var(--grn);}
+.delbtn{background:none;border:none;color:var(--gm);font-size:13px;cursor:pointer;opacity:0;transition:opacity 0.15s;}
+.taskitem:hover .delbtn{opacity:1;}
+.delbtn:hover{color:var(--red);}
+
+/* DEPT */
+.depgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+.depcard{background:white;border-radius:16px;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,0.1);}
+.dephdr{padding:12px 16px;display:flex;align-items:center;gap:10px;color:white;}
+.dico{width:34px;height:34px;background:rgba(255,255,255,0.2);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;}
+.dtitle{font-size:14px;font-weight:800;}
+.dsub{font-size:10px;opacity:0.8;}
+.depbody{padding:12px;display:flex;flex-direction:column;gap:7px;min-height:160px;}
+.ri{display:flex;align-items:flex-start;gap:8px;padding:7px 10px;border-radius:9px;border-right:3px solid #ccc;background:var(--gs);transition:all 0.15s;}
+.ri:hover{filter:brightness(0.96);}
+.ri.done{opacity:0.55;background:#EEF7EE;}
+.ri.done .rt{text-decoration:line-through;}
+.rt{font-size:12px;font-weight:500;flex:1;line-height:1.5;}
+.rbadge{font-size:10px;padding:2px 7px;border-radius:10px;font-weight:700;flex-shrink:0;}
+.bw{background:#FEF3CD;color:#856404;}.bm{background:#D1E7DD;color:#0A5036;}.bu{background:#F8D7DA;color:#842029;}
+.assignee{font-size:10px;color:#0A6B8A;font-weight:600;margin-top:2px;}
+
+/* BOTTOM */
+.botgrid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px;}
+.minic{background:white;border-radius:14px;overflow:hidden;}
+.minihdr{background:linear-gradient(135deg,var(--navy),var(--nm));color:white;padding:10px 14px;font-size:13px;font-weight:700;}
+.minibody{padding:10px;min-height:100px;display:flex;flex-direction:column;gap:5px;}
+.nline{padding:5px 8px;background:var(--gs);border-radius:7px;font-size:12px;display:flex;gap:6px;align-items:flex-start;}
+
+.addbtn{display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:7px;border:1.5px dashed var(--gm);background:transparent;color:var(--gm);font-family:'Tajawal',sans-serif;font-size:11px;cursor:pointer;width:100%;transition:all 0.15s;}
+.addbtn:hover{border-color:var(--gold);color:var(--gold);background:var(--gp);}
+
+/* EMPLOYEES */
+.emp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.emp-card{background:white;border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,0.08);}
+.emp-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--nm));display:flex;align-items:center;justify-content:center;color:white;font-size:18px;font-weight:800;margin-bottom:10px;}
+.emp-name{font-size:14px;font-weight:800;color:var(--navy);}
+.emp-role{font-size:11px;color:var(--gm);}
+.emp-tasks{font-size:12px;color:var(--tm);margin-top:6px;}
+.emp-actions{display:flex;gap:6px;margin-top:10px;}
+.emp-btn{flex:1;padding:6px;border-radius:8px;border:none;font-family:'Tajawal',sans-serif;font-size:11px;font-weight:600;cursor:pointer;}
+.emp-btn.assign{background:#EEF3FF;color:var(--navy);}
+.emp-btn.del{background:#FDF2F1;color:var(--red);}
+
+/* NOTIFICATIONS PANEL */
+.notif-panel{position:fixed;top:70px;left:20px;width:320px;background:white;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,0.2);z-index:500;display:none;max-height:400px;overflow-y:auto;}
+.notif-panel.open{display:block;}
+.notif-header{padding:12px 16px;font-size:14px;font-weight:800;color:var(--navy);border-bottom:1px solid var(--gs);display:flex;justify-content:space-between;align-items:center;}
+.notif-item{padding:10px 16px;border-bottom:1px solid var(--gs);font-size:12px;color:var(--tm);}
+.notif-item.unread{background:#FFF8E8;font-weight:600;color:var(--td);}
+.notif-time{font-size:10px;color:var(--gm);margin-top:3px;}
+
+/* MODAL */
+.mo{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:1000;align-items:center;justify-content:center;}
+.mo.open{display:flex;}
+.modal{background:white;border-radius:18px;padding:22px;width:460px;max-width:94vw;box-shadow:0 20px 60px rgba(0,0,0,0.3);animation:su 0.25s ease;}
+@keyframes su{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal h3{font-size:16px;font-weight:800;color:var(--navy);margin-bottom:16px;}
+.modal input,.modal select{width:100%;padding:9px 13px;border:1.5px solid #DDD;border-radius:10px;font-family:'Tajawal',sans-serif;font-size:14px;color:var(--td);margin-bottom:10px;outline:none;direction:rtl;}
+.modal input:focus,.modal select:focus{border-color:var(--gold);}
+.modal label{font-size:12px;font-weight:600;color:var(--tm);display:block;margin-bottom:4px;}
+.mbtns{display:flex;gap:10px;justify-content:flex-end;margin-top:4px;}
+.btnc{padding:8px 18px;border-radius:9px;border:1.5px solid #DDD;background:white;font-family:'Tajawal',sans-serif;font-size:13px;cursor:pointer;color:var(--tm);font-weight:600;}
+.btns{padding:8px 22px;border-radius:9px;border:none;background:linear-gradient(135deg,var(--navy),var(--nm));color:white;font-family:'Tajawal',sans-serif;font-size:13px;cursor:pointer;font-weight:700;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+
+@media(max-width:900px){.depgrid{grid-template-columns:1fr 1fr;}.botgrid{grid-template-columns:1fr 1fr;}.urgbody{grid-template-columns:1fr;}.emp-grid{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-wrap" id="loginWrap">
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="logo">أ</div>
+      <h1>مؤسسة أساس واعد للمقاولات</h1>
+      <p>لوحة تحكم المدير العام</p>
+    </div>
+    <label>البريد الإلكتروني</label>
+    <input type="email" id="loginEmail" placeholder="admin@asaswaed.com">
+    <label>كلمة المرور</label>
+    <input type="password" id="loginPass" placeholder="••••••••">
+    <button class="login-btn" onclick="doLogin()">دخول</button>
+    <div class="login-err" id="loginErr">بيانات خاطئة، حاول مرة ثانية</div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="hdr" id="mainHdr">
+  <div class="htop">
+    <div class="brand">
+      <h1>🗂️ لوحة تحكم المدير العام – وليد مسفر الوادعي</h1>
+      <p>مؤسسة أساس واعد & شركة تصميم المدن</p>
+    </div>
+    <div class="hmeta">
+      <span class="user-info" id="userInfoLbl"></span>
+      <button class="hbtn notif-btn" onclick="toggleNotif()" id="notifBtn">
+        🔔 الإشعارات
+        <span class="notif-badge" id="notifBadge" style="display:none">0</span>
+      </button>
+      <button class="hbtn" onclick="doLogout()">خروج 🚪</button>
+    </div>
+  </div>
+  <div class="cotabs" id="coTabs">
+    <div class="cotab asas active" onclick="switchCo('asas',this)">
+      <div class="colog asas">أ</div>
+      <div><div class="coname">مؤسسة أساس واعد للمقاولات</div><div class="cosub">Asas Waed Contracting Est.</div></div>
+      <span class="cotag" id="tag-asas">نشط ✓</span>
+    </div>
+    <div class="cotab tamim" onclick="switchCo('tamim',this)">
+      <div class="colog tamim">ت</div>
+      <div><div class="coname">شركة تصميم المدن للاستشارات الهندسية</div><div class="cosub">Tasmim Al Mudun Engineering Consultancy</div></div>
+      <span class="cotag" id="tag-tamim" style="display:none">نشط ✓</span>
+    </div>
+  </div>
+  <div class="vtabs" id="mainVtabs">
+    <button class="vtab active" onclick="switchView('tasks',this)">📋 المهام</button>
+    <button class="vtab" onclick="switchView('employees',this)" id="empTab" style="display:none">👥 الموظفون</button>
+  </div>
+</div>
+
+<!-- NOTIFICATIONS -->
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-header">
+    🔔 الإشعارات
+    <button onclick="markAllRead()" style="background:none;border:none;font-size:11px;color:var(--gold);cursor:pointer;font-family:'Tajawal',sans-serif;font-weight:600;">تحديد كمقروء</button>
+  </div>
+  <div id="notifList"></div>
+</div>
+
+<div class="main" id="mainContent">
+
+  <!-- TASKS -->
+  <div class="vpanel active" id="panel-tasks">
+    <div class="wprog">
+      <span class="plbl">إنجاز الأسبوع</span>
+      <div class="pwrap"><div class="pfill" id="progBar" style="width:0%"></div></div>
+      <span class="ppct" id="progPct">0%</span>
+    </div>
+
+    <div class="urgsec">
+      <div class="urghdr">🔴 عاجل جداً</div>
+      <div class="urgbody" id="urgentList"></div>
+    </div>
+
+    <div id="deptsSection"></div>
+
+    <div class="botgrid">
+      <div class="minic"><div class="minihdr">📞 مكالمات</div><div class="minibody" id="callsList"></div></div>
+      <div class="minic"><div class="minihdr">📧 إيميلات</div><div class="minibody" id="emailsList"></div></div>
+      <div class="minic"><div class="minihdr" style="background:linear-gradient(135deg,#6B5A3A,#8B7040);">🕐 إذا وجد وقت</div><div class="minibody" id="ifTimeList"></div></div>
+      <div class="minic"><div class="minihdr" style="background:linear-gradient(135deg,#2E6B8A,#245A78);">📝 ملاحظات</div><div class="minibody" id="notesList"></div></div>
+    </div>
+  </div>
+
+  <!-- EMPLOYEES (ADMIN ONLY) -->
+  <div class="vpanel" id="panel-employees">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+      <span class="slbl" style="background:var(--navy);color:var(--gl);">👥 إدارة الموظفين</span>
+      <button class="btns" style="font-size:12px;padding:7px 16px;" onclick="openAddEmp()">＋ إضافة موظف</button>
+    </div>
+    <div class="emp-grid" id="empGrid"></div>
+  </div>
+
+</div>
+
+<!-- ADD TASK MODAL -->
+<div class="mo" id="mTask">
+  <div class="modal">
+    <h3>➕ إضافة مهمة</h3>
+    <label>نص المهمة</label>
+    <input type="text" id="tInput" placeholder="اكتب المهمة هنا...">
+    <label>القسم</label>
+    <select id="tSection">
+      <option value="urgent">⚡ عاجل جداً</option>
+      <option value="finance">💰 المالي</option>
+      <option value="projects">🏗️ المشاريع</option>
+      <option value="gov">🏛️ الجهات الحكومية</option>
+      <option value="hr">👥 الموارد البشرية</option>
+      <option value="supervision">📐 الإشراف</option>
+      <option value="clients">🤝 العملاء</option>
+      <option value="calls">📞 مكالمات</option>
+      <option value="emails">📧 إيميلات</option>
+      <option value="ifTime">🕐 إذا وجد وقت</option>
+      <option value="notes">📝 ملاحظات</option>
+    </select>
+    <div class="frow">
+      <div><label>الأولوية</label><select id="tPri"><option value="high">عاجل 🔴</option><option value="mid">متوسط 🟡</option><option value="low">عادي 🟢</option></select></div>
+      <div><label>تكليف موظف</label><select id="tAssign"><option value="">بدون تكليف</option></select></div>
+    </div>
+    <div class="mbtns"><button class="btnc" onclick="closeTM()">إلغاء</button><button class="btns" onclick="saveTask()">حفظ</button></div>
+  </div>
+</div>
+
+<!-- ADD EMPLOYEE MODAL -->
+<div class="mo" id="mEmp">
+  <div class="modal">
+    <h3>➕ إضافة موظف</h3>
+    <label>الاسم</label><input type="text" id="eName" placeholder="اسم الموظف">
+    <label>البريد الإلكتروني</label><input type="email" id="eEmail" placeholder="email@example.com">
+    <label>كلمة المرور</label><input type="password" id="ePass" placeholder="كلمة مرور للموظف">
+    <div class="frow">
+      <div><label>الشركة</label>
+        <select id="eCo"><option value="asas">أساس واعد</option><option value="tamim">تصميم المدن</option></select>
+      </div>
+      <div><label>القسم</label>
+        <select id="eDept">
+          <option value="finance">المالي</option>
+          <option value="projects">المشاريع</option>
+          <option value="gov">الجهات الحكومية</option>
+          <option value="hr">الموارد البشرية</option>
+          <option value="supervision">الإشراف</option>
+          <option value="clients">العملاء</option>
+        </select>
+      </div>
+    </div>
+    <div class="mbtns"><button class="btnc" onclick="closeEM()">إلغاء</button><button class="btns" onclick="saveEmp()">حفظ</button></div>
+  </div>
+</div>
+
+<!-- ASSIGN TASK MODAL -->
+<div class="mo" id="mAssign">
+  <div class="modal">
+    <h3>📋 تكليف مهمة للموظف</h3>
+    <input type="hidden" id="assignEmpId">
+    <label>نص المهمة</label>
+    <input type="text" id="assignTask" placeholder="اكتب المهمة هنا...">
+    <div class="frow">
+      <div><label>الأولوية</label><select id="assignPri"><option value="high">عاجل 🔴</option><option value="mid">متوسط 🟡</option><option value="low">عادي 🟢</option></select></div>
+      <div><label>القسم</label>
+        <select id="assignSection">
+          <option value="urgent">عاجل</option><option value="finance">المالي</option>
+          <option value="projects">المشاريع</option><option value="hr">الموارد البشرية</option>
+        </select>
+      </div>
+    </div>
+    <div class="mbtns"><button class="btnc" onclick="closeAssign()">إلغاء</button><button class="btns" onclick="saveAssign()">تكليف وإرسال إشعار</button></div>
+  </div>
+</div>
+
+<script>
+const API = '';
+let TOKEN = localStorage.getItem('ceo_token') || '';
+let ME = JSON.parse(localStorage.getItem('ceo_me') || 'null');
+let activeCo = 'asas';
+let allTasks = [];
+let allUsers = [];
+
+const DEPTS = {
+  asas: [
+    {id:'finance',name:'القسم المالي',sub:'الإيرادات والمصروفات',icon:'💰',color:'#1E5C8A'},
+    {id:'projects',name:'قسم المشاريع',sub:'التنفيذ والتقدم',icon:'🏗️',color:'#1A6B4A'},
+    {id:'gov',name:'الجهات الحكومية',sub:'التراخيص والعقود',icon:'🏛️',color:'#6B3A8A'},
+    {id:'hr',name:'الموارد البشرية',sub:'الموظفون والرواتب',icon:'👥',color:'#B5451B'},
+    {id:'supervision',name:'وحدة عقود الإشراف',sub:'الإشراف الهندسي',icon:'📐',color:'#0A6B7A'},
+    {id:'clients',name:'طلبات العملاء',sub:'متابعة الطلبات',icon:'🤝',color:'#7A5A0A'},
+  ],
+  tamim: [
+    {id:'tamimFin',name:'المالية',sub:'الإيرادات والمستخلصات',icon:'📊',color:'#0A4A6A'},
+    {id:'tamimProj',name:'المشاريع الاستشارية',sub:'التصاميم والدراسات',icon:'🗺️',color:'#1A5A3A'},
+    {id:'tamimHr',name:'الموارد البشرية',sub:'المهندسون والاستشاريون',icon:'👤',color:'#5A3A8A'},
+  ]
+};
+
+// ═══════════════════════
+// AUTH
+// ═══════════════════════
+async function doLogin(){
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass  = document.getElementById('loginPass').value;
+  if(!email||!pass) return;
+  try {
+    const r = await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pass})});
+    const d = await r.json();
+    if(!r.ok) throw new Error();
+    TOKEN = d.token; ME = d.user;
+    localStorage.setItem('ceo_token', TOKEN);
+    localStorage.setItem('ceo_me', JSON.stringify(ME));
+    showDashboard();
+  } catch {
+    document.getElementById('loginErr').style.display='block';
+  }
+}
+
+function doLogout(){
+  localStorage.removeItem('ceo_token');
+  localStorage.removeItem('ceo_me');
+  TOKEN=''; ME=null;
+  document.getElementById('loginWrap').style.display='flex';
+  document.getElementById('mainHdr').style.display='none';
+  document.getElementById('mainContent').style.display='none';
+}
+
+function showDashboard(){
+  document.getElementById('loginWrap').style.display='none';
+  document.getElementById('mainHdr').style.display='block';
+  document.getElementById('mainContent').style.display='flex';
+  document.getElementById('userInfoLbl').textContent = ME.name;
+  if(ME.role === 'admin'){
+    document.getElementById('empTab').style.display='';
+    document.getElementById('coTabs').style.display='flex';
+  } else {
+    document.getElementById('coTabs').style.display='none';
+  }
+  loadAll();
+  loadNotifs();
+  setInterval(loadNotifs, 30000);
+}
+
+// ═══════════════════════
+// API
+// ═══════════════════════
+async function api(url, method='GET', body=null){
+  const opts = {method, headers:{'Authorization':'Bearer '+TOKEN,'Content-Type':'application/json'}};
+  if(body) opts.body = JSON.stringify(body);
+  const r = await fetch(url, opts);
+  return r.json();
+}
+
+// ═══════════════════════
+// LOAD DATA
+// ═══════════════════════
+async function loadAll(){
+  allTasks = await api('/api/tasks');
+  if(ME.role==='admin') allUsers = await api('/api/users');
+  renderAll();
+}
+
+// ═══════════════════════
+// SWITCH
+// ═══════════════════════
+function switchCo(co, el){
+  activeCo = co;
+  document.querySelectorAll('.cotab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tag-asas').style.display  = co==='asas'  ?'':'none';
+  document.getElementById('tag-tamim').style.display = co==='tamim' ?'':'none';
+  renderDepts();
+}
+
+function switchView(v, btn){
+  document.querySelectorAll('.vtab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.vpanel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-'+v).classList.add('active');
+  if(v==='employees') renderEmployees();
+}
+
+// ═══════════════════════
+// RENDER
+// ═══════════════════════
+function cb(done, fn){ return `<div class="tcb ${done?'chk':''}" onclick="${fn}">${done?'✓':''}</div>`; }
+function pdot(p){ return `<div class="pd ${p==='high'?'ph':p==='mid'?'pm':'pl'}"></div>`; }
+const BL={bw:'أسبوعي',bm:'شهري',bu:'عاجل'};
+
+function renderTaskItem(t, toggleFn, delFn, showAssign=false){
+  const isAdmin = ME.role==='admin';
+  return `<div class="taskitem ${t.done?'done':''}">
+    ${cb(t.done, `${toggleFn}(${t.id},${t.done?0:1})`)}
+    <div style="flex:1">
+      <div class="tt">${t.title}</div>
+      ${t.assigned_name ? `<div class="taskmeta">👤 ${t.assigned_name}</div>` : ''}
+    </div>
+    ${pdot(t.priority||'low')}
+    ${isAdmin ? `<button class="delbtn" onclick="${delFn}(${t.id})">✕</button>` : ''}
+  </div>`;
+}
+
+function renderUrgent(){
+  const tasks = allTasks.filter(t=>t.section==='urgent');
+  const el = document.getElementById('urgentList');
+  el.innerHTML = tasks.map(t=>renderTaskItem(t,'toggleTask','delTask')).join('') +
+    (ME.role==='admin' ? `<div class="taskitem" style="border-right-color:var(--gm);background:#FFF8F8;cursor:pointer" onclick="openTM('urgent')">
+      <span style="color:var(--red);font-size:18px">+</span>
+      <span style="font-size:12px;color:var(--red);font-weight:600">إضافة مهمة عاجلة</span>
+    </div>` : '');
+}
+
+function renderDepts(){
+  const sec = document.getElementById('deptsSection');
+  const depts = DEPTS[activeCo] || [];
+  const coLabel = activeCo==='asas' ? 'مؤسسة أساس واعد' : 'تصميم المدن';
+  sec.innerHTML = `<div>
+    <span class="slbl" style="background:var(--navy);color:${activeCo==='asas'?'var(--gl)':'#4AB8D4'};">🏢 أقسام ${coLabel}</span>
+    <div class="depgrid">${depts.map(dep=>{
+      const tasks = allTasks.filter(t=>t.section===dep.id);
+      return `<div class="depcard">
+        <div class="dephdr" style="background:linear-gradient(135deg,${dep.color},${dep.color}cc)">
+          <div class="dico">${dep.icon}</div>
+          <div><div class="dtitle">${dep.name}</div><div class="dsub">${dep.sub}</div></div>
+        </div>
+        <div class="depbody">
+          ${tasks.map(t=>`<div class="ri ${t.done?'done':''}">
+            ${cb(t.done,`toggleTask(${t.id},${t.done?0:1})`)}
+            <div style="flex:1">
+              <div class="rt">${t.title}</div>
+              ${t.assigned_name?`<div class="assignee">👤 ${t.assigned_name}</div>`:''}
+            </div>
+            ${ME.role==='admin'?`<button class="delbtn" onclick="delTask(${t.id})">✕</button>`:''}
+          </div>`).join('')}
+          ${ME.role==='admin'?`<button class="addbtn" onclick="openTM('${dep.id}')">+ إضافة بند</button>`:''}
+        </div>
+      </div>`;
+    }).join('')}</div>
+  </div>`;
+}
+
+function renderMini(section, elId){
+  const tasks = allTasks.filter(t=>t.section===section);
+  const el = document.getElementById(elId);
+  el.innerHTML = tasks.map(t=>`<div class="nline">
+    ${cb(t.done,`toggleTask(${t.id},${t.done?0:1})`)}
+    <span style="flex:1;${t.done?'text-decoration:line-through;opacity:0.5':''}">${t.title}</span>
+    ${ME.role==='admin'?`<button class="delbtn" onclick="delTask(${t.id})" style="opacity:0.4">✕</button>`:''}
+  </div>`).join('') +
+  (ME.role==='admin'?`<button class="addbtn" style="margin-top:4px" onclick="openTM('${section}')">+ إضافة</button>`:'');
+}
+
+function renderAll(){
+  renderUrgent();
+  renderDepts();
+  renderMini('calls','callsList');
+  renderMini('emails','emailsList');
+  renderMini('ifTime','ifTimeList');
+  renderMini('notes','notesList');
+  upProg();
+}
+
+function upProg(){
+  const mine = ME.role==='admin' ? allTasks : allTasks.filter(t=>t.assigned_to===ME.id);
+  const tot=mine.length, dn=mine.filter(t=>t.done).length;
+  const p = tot?Math.round(dn/tot*100):0;
+  document.getElementById('progBar').style.width=p+'%';
+  document.getElementById('progPct').textContent=p+'%';
+}
+
+// ═══════════════════════
+// TASK ACTIONS
+// ═══════════════════════
+async function toggleTask(id, done){
+  await api(`/api/tasks/${id}`,'PUT',{done: done===1});
+  await loadAll();
+}
+
+async function delTask(id){
+  if(!confirm('حذف المهمة؟')) return;
+  await api(`/api/tasks/${id}`,'DELETE');
+  await loadAll();
+}
+
+// ═══════════════════════
+// TASK MODAL
+// ═══════════════════════
+function openTM(section){
+  document.getElementById('tSection').value = section;
+  document.getElementById('tInput').value = '';
+  // fill employees
+  const sel = document.getElementById('tAssign');
+  sel.innerHTML = '<option value="">بدون تكليف</option>' +
+    allUsers.filter(u=>u.role==='employee').map(u=>`<option value="${u.id}">${u.name}</option>`).join('');
+  document.getElementById('mTask').classList.add('open');
+  setTimeout(()=>document.getElementById('tInput').focus(),80);
+}
+function closeTM(){ document.getElementById('mTask').classList.remove('open'); }
+
+async function saveTask(){
+  const title = document.getElementById('tInput').value.trim();
+  if(!title) return;
+  await api('/api/tasks','POST',{
+    title,
+    section: document.getElementById('tSection').value,
+    company: activeCo,
+    priority: document.getElementById('tPri').value,
+    assigned_to: document.getElementById('tAssign').value || null
+  });
+  await loadAll();
+  closeTM();
+}
+
+// ═══════════════════════
+// EMPLOYEES
+// ═══════════════════════
+function renderEmployees(){
+  const grid = document.getElementById('empGrid');
+  const employees = allUsers.filter(u=>u.role==='employee');
+  grid.innerHTML = employees.length ? employees.map(u=>{
+    const myTasks = allTasks.filter(t=>t.assigned_to===u.id);
+    const done = myTasks.filter(t=>t.done).length;
+    return `<div class="emp-card">
+      <div class="emp-avatar">${u.name[0]}</div>
+      <div class="emp-name">${u.name}</div>
+      <div class="emp-role">${u.email} | ${u.company==='asas'?'أساس واعد':'تصميم المدن'}</div>
+      <div class="emp-tasks">المهام: ${done}/${myTasks.length} ✅</div>
+      <div class="emp-actions">
+        <button class="emp-btn assign" onclick="openAssign(${u.id},'${u.name}')">📋 تكليف مهمة</button>
+        <button class="emp-btn del" onclick="delEmp(${u.id})">🗑️ حذف</button>
+      </div>
+    </div>`;
+  }).join('') : '<div style="color:var(--gm);padding:20px;text-align:center;grid-column:1/-1;">لا يوجد موظفون بعد — اضغط إضافة موظف</div>';
+}
+
+function openAddEmp(){ document.getElementById('mEmp').classList.add('open'); }
+function closeEM(){ document.getElementById('mEmp').classList.remove('open'); }
+
+async function saveEmp(){
+  const name  = document.getElementById('eName').value.trim();
+  const email = document.getElementById('eEmail').value.trim();
+  const pass  = document.getElementById('ePass').value;
+  if(!name||!email||!pass) return alert('يرجى تعبئة جميع الحقول');
+  const r = await api('/api/users','POST',{
+    name, email, password: pass,
+    role: 'employee',
+    company: document.getElementById('eCo').value,
+    dept: document.getElementById('eDept').value
+  });
+  if(r.error) return alert(r.error);
+  allUsers = await api('/api/users');
+  renderEmployees();
+  closeEM();
+  alert('✅ تم إضافة الموظف بنجاح!\nبيانات الدخول:\nالإيميل: '+email+'\nكلمة المرور: '+pass);
+}
+
+async function delEmp(id){
+  if(!confirm('حذف الموظف؟')) return;
+  await api(`/api/users/${id}`,'DELETE');
+  allUsers = await api('/api/users');
+  renderEmployees();
+}
+
+// ═══════════════════════
+// ASSIGN TASK
+// ═══════════════════════
+function openAssign(empId, empName){
+  document.getElementById('assignEmpId').value = empId;
+  document.getElementById('assignTask').value = '';
+  document.getElementById('mAssign').classList.add('open');
+  document.getElementById('mAssign').querySelector('h3').textContent = `📋 تكليف مهمة لـ ${empName}`;
+  setTimeout(()=>document.getElementById('assignTask').focus(),80);
+}
+function closeAssign(){ document.getElementById('mAssign').classList.remove('open'); }
+
+async function saveAssign(){
+  const title = document.getElementById('assignTask').value.trim();
+  if(!title) return;
+  await api('/api/tasks','POST',{
+    title,
+    section: document.getElementById('assignSection').value,
+    company: activeCo,
+    priority: document.getElementById('assignPri').value,
+    assigned_to: parseInt(document.getElementById('assignEmpId').value)
+  });
+  await loadAll();
+  closeAssign();
+  alert('✅ تم تكليف المهمة وإرسال إشعار للموظف');
+}
+
+// ═══════════════════════
+// NOTIFICATIONS
+// ═══════════════════════
+async function loadNotifs(){
+  const notifs = await api('/api/notifications');
+  const unread = notifs.filter(n=>!n.read).length;
+  const badge = document.getElementById('notifBadge');
+  badge.style.display = unread>0?'flex':'none';
+  badge.textContent = unread;
+  document.getElementById('notifList').innerHTML = notifs.length ?
+    notifs.map(n=>`<div class="notif-item ${n.read?'':'unread'}">
+      ${n.message}
+      <div class="notif-time">${new Date(n.created_at).toLocaleDateString('ar-SA')}</div>
+    </div>`).join('') :
+    '<div style="padding:16px;text-align:center;color:var(--gm);font-size:12px;">لا توجد إشعارات</div>';
+}
+
+function toggleNotif(){
+  document.getElementById('notifPanel').classList.toggle('open');
+  if(document.getElementById('notifPanel').classList.contains('open')) markAllRead();
+}
+
+async function markAllRead(){
+  await api('/api/notifications/read','PUT');
+  await loadNotifs();
+}
+
+// keyboard
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    closeTM(); closeEM(); closeAssign();
+    document.getElementById('notifPanel').classList.remove('open');
+  }
+  if(e.key==='Enter' && document.getElementById('mTask').classList.contains('open')) saveTask();
+  if(e.key==='Enter' && document.getElementById('loginWrap').style.display!=='none') doLogin();
+});
+document.getElementById('mTask').addEventListener('click',function(e){if(e.target===this)closeTM();});
+document.getElementById('mEmp').addEventListener('click',function(e){if(e.target===this)closeEM();});
+document.getElementById('mAssign').addEventListener('click',function(e){if(e.target===this)closeAssign();});
+
+// INIT
+if(TOKEN && ME) showDashboard();
+</script>
+</body>
+</html>
